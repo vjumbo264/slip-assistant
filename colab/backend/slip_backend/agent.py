@@ -126,6 +126,15 @@ class Agent:
         if not slip["selections"]:
             return {"error": DEVICE_ERRORS["empty_slip"], "code": "empty_slip"}
         s.parts = None
+        if a.get("add") and s.working_slip:
+            before = s.working_slip
+            res = await self.cloud.edit(before["selections"], [{"op": "combine", "slips": [{"selections": slip["selections"]}]}])
+            merged = res["slip"]
+            s.set_slip(merged, remember_before=True)
+            await s.emit({"type": "slip.state", "slip": merged})
+            out = summarize_slip(merged)
+            out["note"] = f"Combined with the earlier slip. {res['report'][0].get('discarded', 0)} picks were dropped as duplicates or already started."
+            return out
         s.set_slip(slip)
         await s.emit({"type": "slip.state", "slip": slip})
         return summarize_slip(slip)

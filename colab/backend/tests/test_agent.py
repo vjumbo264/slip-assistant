@@ -136,3 +136,18 @@ def test_show_warning_is_screened(make):
         ws.receive_text()
         ev = converse(ws, "x", phone_ok)
     assert "guarantee" not in json.dumps([e for e in ev if e["type"] == "ui.block"])
+
+
+def test_combine_two_codes(make):
+    other = json.loads(json.dumps(SLIP))
+    other["code"] = "ZZZ999"
+    other["selections"] = [dict(other["selections"][0], eventId="sr:match:60000009", homeTeam="Brighton", awayTeam="Leeds", odds=1.5)]
+    other["totalOdds"] = 1.5
+    def phone(name, args):
+        return {"ok": True, "result": SLIP if args.get("code") == "ABC123" else other}
+    client, app, s = make([[call("load_code", code="ABC123")], [call("load_code", code="ZZZ999", add=True)], [{"content": "Combined."}]])
+    with client.websocket_connect("/ws", headers=hdr(s)) as ws:
+        ws.receive_text()
+        ev = converse(ws, "check ABC123 then add ZZZ999", phone)
+    slips = [e["slip"] for e in ev if e["type"] == "slip.state"]
+    assert len(slips[0]["selections"]) == 3 and len(slips[-1]["selections"]) == 4

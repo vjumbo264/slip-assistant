@@ -67,7 +67,11 @@ class FakeCloud:
             if op["op"] == "remove" and op.get("filter", {}).get("status") == "started":
                 removed = [s for s in sels if started(s)]
                 sels = [s for s in sels if not started(s)]
-            report.append({"op": op["op"], "removed": removed})
+            if op["op"] == "combine":
+                seen = {(x["eventId"], x["marketId"], x.get("specifier", ""), x["outcomeId"]) for x in sels}
+                extra = [x for sl in op["slips"] for x in sl["selections"] if (x["eventId"], x["marketId"], x.get("specifier", ""), x["outcomeId"]) not in seen and not started(x)]
+                sels += extra
+            report.append({"op": op["op"], "removed": removed, "discarded": 0})
         tot = 1.0
         for s in sels:
             tot *= s["odds"]

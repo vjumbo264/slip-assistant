@@ -4,7 +4,7 @@
   {
    "name": "load_code",
    "kind": "device",
-   "description": "Load a SportyBet booking code the user gave you. Replaces the working slip.",
+   "description": "Load a SportyBet booking code the user gave you. Replaces the working slip unless add is true.",
    "parameters": {
     "type": "object",
     "properties": {
@@ -13,6 +13,10 @@
       "description": "The booking code exactly as the user typed it",
       "minLength": 3,
       "maxLength": 30
+     },
+     "add": {
+      "type": "boolean",
+      "description": "true = add this code to the working slip (combine). Default false replaces it."
      }
     },
     "required": [
