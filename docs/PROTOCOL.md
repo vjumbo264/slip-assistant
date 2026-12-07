@@ -47,3 +47,6 @@ UI tools (`show_slip`, `show_code`, `show_matches`, `show_compare`) take no numb
 
 ## LLM tools
 `docs/schemas/tools.json` (12 tools: 6 working tools and 6 UI tools; the build prompt names all of them). Schemas are tiny on purpose.
+
+## Message ids and rejected sends
+The `id` of a `chat.send` is reused as the `id` of the assistant reply (`message.delta`, `message.end`), so the app can match a reply to its question. A `chat.send` that is rejected (`invalid_message`, `session_ended`, `busy`, `rate_limited`, `not_ready`) gets an `error` event followed by `message.end` with the same id. A turn always ends with exactly one `message.end`.

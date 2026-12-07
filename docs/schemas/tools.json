@@ -27,7 +27,14 @@
    "description": "Create a new SportyBet booking code from the working slip. Only call after the slip is final.",
    "parameters": {
     "type": "object",
-    "properties": {},
+    "properties": {
+     "part": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Only after a split: which part (1, 2, ...)"
+     }
+    },
     "required": [],
     "additionalProperties": false
    }
@@ -128,7 +135,14 @@
    "description": "Show the working slip to the user as a card. Numbers come from the slip, you cannot change them.",
    "parameters": {
     "type": "object",
-    "properties": {},
+    "properties": {
+     "part": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Only after a split: which part (1, 2, ...)"
+     }
+    },
     "required": [],
     "additionalProperties": false
    }
