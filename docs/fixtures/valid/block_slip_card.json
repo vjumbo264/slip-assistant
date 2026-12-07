@@ -1,0 +1,45 @@
+{
+ "type": "slip_card",
+ "title": "Your slip",
+ "code": "ABC123",
+ "selections": [
+  {
+   "home": "Everton",
+   "away": "Fulham",
+   "league": "Premier League",
+   "kickoffWat": "2026-12-06T15:00:00.000+01:00",
+   "market": "1X2",
+   "pick": "Everton win",
+   "odds": 2.0,
+   "status": "not_started",
+   "probability": 0.42
+  },
+  {
+   "home": "Arsenal",
+   "away": "Chelsea",
+   "league": "Premier League",
+   "kickoffWat": "2026-12-05T15:00:00.000+01:00",
+   "market": "1X2",
+   "pick": "Arsenal win",
+   "odds": 1.85,
+   "status": "ended",
+   "probability": 0.55
+  },
+  {
+   "home": "Real Madrid",
+   "away": "Sevilla",
+   "league": "LaLiga",
+   "kickoffWat": "2026-12-06T16:00:00.000+01:00",
+   "market": "Total",
+   "pick": "Over 2.5 goals",
+   "odds": 1.7,
+   "status": "not_started",
+   "probability": null
+  }
+ ],
+ "totalOdds": 6.29,
+ "allWinChance": 0.231,
+ "ratedCount": 2,
+ "unratedCount": 1,
+ "note": "Chance covers rated picks only."
+}

@@ -1,0 +1,232 @@
+[
+ {
+  "file": "valid/app_chat_cancel.json",
+  "schema": "app-to-backend.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/app_chat_send.json",
+  "schema": "app-to-backend.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/app_chat_send_action.json",
+  "schema": "app-to-backend.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/app_chat_send_unknown_field.json",
+  "schema": "app-to-backend.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/app_ping.json",
+  "schema": "app-to-backend.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/app_session_disconnect.json",
+  "schema": "app-to-backend.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/app_tool_result_err.json",
+  "schema": "app-to-backend.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/app_tool_result_ok.json",
+  "schema": "app-to-backend.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/app_unknown_type.json",
+  "schema": "app-to-backend.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/block_choices.json",
+  "schema": "ui-blocks.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/block_code_card.json",
+  "schema": "ui-blocks.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/block_compare.json",
+  "schema": "ui-blocks.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/block_confirm.json",
+  "schema": "ui-blocks.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/block_matches_list.json",
+  "schema": "ui-blocks.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/block_slip_card.json",
+  "schema": "ui-blocks.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/block_steps.json",
+  "schema": "ui-blocks.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/block_text.json",
+  "schema": "ui-blocks.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/block_unknown_future.json",
+  "schema": "ui-blocks.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/block_warning.json",
+  "schema": "ui-blocks.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/event_error.json",
+  "schema": "backend-to-app.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/event_message_delta.json",
+  "schema": "backend-to-app.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/event_message_end.json",
+  "schema": "backend-to-app.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/event_pong.json",
+  "schema": "backend-to-app.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/event_slip_state.json",
+  "schema": "backend-to-app.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/event_slip_state_null.json",
+  "schema": "backend-to-app.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/event_status.json",
+  "schema": "backend-to-app.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/event_tool_end.json",
+  "schema": "backend-to-app.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/event_tool_request_build.json",
+  "schema": "backend-to-app.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/event_tool_request_load.json",
+  "schema": "backend-to-app.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/event_tool_start.json",
+  "schema": "backend-to-app.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/event_ui_block.json",
+  "schema": "backend-to-app.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/event_ui_block_unknown.json",
+  "schema": "backend-to-app.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/event_unknown_type.json",
+  "schema": "backend-to-app.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/selection.json",
+  "schema": "selection.schema.json",
+  "valid": true
+ },
+ {
+  "file": "valid/slip.json",
+  "schema": "slip.schema.json",
+  "valid": true
+ },
+ {
+  "file": "invalid/app_chat_send_no_text.json",
+  "schema": "app-to-backend.schema.json",
+  "valid": false
+ },
+ {
+  "file": "invalid/app_tool_result_bad_code.json",
+  "schema": "app-to-backend.schema.json",
+  "valid": false
+ },
+ {
+  "file": "invalid/app_wrong_version.json",
+  "schema": "app-to-backend.schema.json",
+  "valid": false
+ },
+ {
+  "file": "invalid/block_choices_empty.json",
+  "schema": "ui-blocks.schema.json",
+  "valid": false
+ },
+ {
+  "file": "invalid/block_slip_card_bad_status.json",
+  "schema": "ui-blocks.schema.json",
+  "valid": false
+ },
+ {
+  "file": "invalid/block_text_no_markdown.json",
+  "schema": "ui-blocks.schema.json",
+  "valid": false
+ },
+ {
+  "file": "invalid/event_status_progress_high.json",
+  "schema": "backend-to-app.schema.json",
+  "valid": false
+ },
+ {
+  "file": "invalid/event_tool_request_bad_name.json",
+  "schema": "backend-to-app.schema.json",
+  "valid": false
+ },
+ {
+  "file": "invalid/event_ui_block_bad.json",
+  "schema": "backend-to-app.schema.json",
+  "valid": false
+ },
+ {
+  "file": "invalid/selection_negative_odds.json",
+  "schema": "selection.schema.json",
+  "valid": false
+ },
+ {
+  "file": "invalid/slip_missing_total.json",
+  "schema": "slip.schema.json",
+  "valid": false
+ }
+]

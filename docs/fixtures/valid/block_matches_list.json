@@ -1,0 +1,26 @@
+{
+ "type": "matches_list",
+ "title": "Premier League, upcoming",
+ "matches": [
+  {
+   "home": "Everton",
+   "away": "Fulham",
+   "league": "Premier League",
+   "kickoffWat": "2026-12-06T15:00:00.000+01:00",
+   "pHome": 0.42,
+   "pDraw": 0.28,
+   "pAway": 0.3,
+   "topPick": "Home"
+  },
+  {
+   "home": "Brighton",
+   "away": "Leeds",
+   "league": "Premier League",
+   "kickoffWat": null,
+   "pHome": null,
+   "pDraw": null,
+   "pAway": null,
+   "topPick": null
+  }
+ ]
+}

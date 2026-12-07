@@ -1,0 +1,10 @@
+{
+ "v": 1,
+ "type": "tool.result",
+ "request_id": "r",
+ "ok": false,
+ "error": {
+  "code": "nope",
+  "message": "x"
+ }
+}

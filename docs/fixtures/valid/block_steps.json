@@ -1,0 +1,8 @@
+{
+ "type": "steps",
+ "items": [
+  "Loaded your code",
+  "Removed 1 game that already ended",
+  "Built a new code"
+ ]
+}

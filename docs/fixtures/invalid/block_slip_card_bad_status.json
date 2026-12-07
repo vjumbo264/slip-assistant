@@ -1,0 +1,23 @@
+{
+ "type": "slip_card",
+ "title": "Your slip",
+ "code": "ABC123",
+ "selections": [
+  {
+   "home": "Everton",
+   "away": "Fulham",
+   "league": "Premier League",
+   "kickoffWat": "2026-12-06T15:00:00.000+01:00",
+   "market": "1X2",
+   "pick": "Everton win",
+   "odds": 2.0,
+   "status": "maybe",
+   "probability": 0.42
+  }
+ ],
+ "totalOdds": 6.29,
+ "allWinChance": 0.231,
+ "ratedCount": 2,
+ "unratedCount": 1,
+ "note": "Chance covers rated picks only."
+}

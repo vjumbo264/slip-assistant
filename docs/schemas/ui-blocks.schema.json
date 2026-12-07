@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://slip-assistant/schemas/ui-blocks.schema.json",
+  "title": "ui.v1 block catalogue. Unknown block types validate (renderers show a plain-text fallback).",
+  "type": "object",
+  "required": ["type"],
+  "properties": {"type": {"type": "string"}},
+  "$defs": {
+    "action": {"type": "object", "properties": {"send": {"type": "string", "maxLength": 500}, "action": {"enum": ["copy_code", "open_sportybet"]}}},
+    "pickRow": {
+      "type": "object",
+      "required": ["home", "away", "market", "pick", "odds", "status"],
+      "properties": {
+        "home": {"type": "string"}, "away": {"type": "string"}, "league": {"type": "string"},
+        "kickoffWat": {"type": ["string", "null"]},
+        "market": {"type": "string"}, "pick": {"type": "string"},
+        "odds": {"type": "number", "minimum": 0},
+        "status": {"enum": ["not_started", "live", "ended", "suspended", "unknown"]},
+        "probability": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"type": {"const": "text"}}, "required": ["type"]}, "then": {"required": ["markdown"], "properties": {"markdown": {"type": "string"}}}},
+    {"if": {"properties": {"type": {"const": "choices"}}, "required": ["type"]},
+     "then": {"required": ["options"], "properties": {"options": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"type": "object", "required": ["label", "send"], "properties": {"label": {"type": "string", "maxLength": 40}, "send": {"type": "string", "maxLength": 500}}}}}}},
+    {"if": {"properties": {"type": {"const": "slip_card"}}, "required": ["type"]},
+     "then": {"required": ["selections", "totalOdds", "ratedCount", "unratedCount"],
+       "properties": {"title": {"type": "string"}, "code": {"type": ["string", "null"]},
+         "selections": {"type": "array", "items": {"$ref": "#/$defs/pickRow"}},
+         "totalOdds": {"type": "number", "minimum": 0},
+         "allWinChance": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+         "ratedCount": {"type": "integer", "minimum": 0}, "unratedCount": {"type": "integer", "minimum": 0},
+         "note": {"type": "string"}}}},
+    {"if": {"properties": {"type": {"const": "code_card"}}, "required": ["type"]},
+     "then": {"required": ["code"], "properties": {"code": {"type": "string", "minLength": 1}, "shareUrl": {"type": ["string", "null"]}, "expires": {"type": ["string", "null"]}, "totalOdds": {"type": ["number", "null"]}, "pickCount": {"type": ["integer", "null"]}}}},
+    {"if": {"properties": {"type": {"const": "matches_list"}}, "required": ["type"]},
+     "then": {"required": ["matches"],
+       "properties": {"title": {"type": "string"}, "matches": {"type": "array", "items": {"type": "object", "required": ["home", "away"], "properties": {"home": {"type": "string"}, "away": {"type": "string"}, "league": {"type": "string"}, "kickoffWat": {"type": ["string", "null"]}, "pHome": {"type": ["number", "null"]}, "pDraw": {"type": ["number", "null"]}, "pAway": {"type": ["number", "null"]}, "topPick": {"type": ["string", "null"]}}}}}}},
+    {"if": {"properties": {"type": {"const": "compare"}}, "required": ["type"]},
+     "then": {"required": ["before", "after", "removed", "kept"],
+       "properties": {"before": {"type": "object", "required": ["count", "totalOdds"]}, "after": {"type": "object", "required": ["count", "totalOdds"]},
+         "removed": {"type": "array", "items": {"type": "object", "required": ["home", "away", "pick", "odds"]}},
+         "kept": {"type": "array", "items": {"type": "object", "required": ["home", "away", "pick", "odds"]}}}}},
+    {"if": {"properties": {"type": {"const": "warning"}}, "required": ["type"]}, "then": {"required": ["text"], "properties": {"text": {"type": "string"}}}},
+    {"if": {"properties": {"type": {"const": "steps"}}, "required": ["type"]}, "then": {"required": ["items"], "properties": {"items": {"type": "array", "items": {"type": "string"}}}}},
+    {"if": {"properties": {"type": {"const": "confirm"}}, "required": ["type"]},
+     "then": {"required": ["question", "yesLabel", "noLabel", "yesSend", "noSend"], "properties": {"question": {"type": "string"}, "yesLabel": {"type": "string"}, "noLabel": {"type": "string"}, "yesSend": {"type": "string"}, "noSend": {"type": "string"}}}}
+  ]
+}

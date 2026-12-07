@@ -1,0 +1,10 @@
+{
+ "v": 1,
+ "type": "tool.result",
+ "request_id": "r2",
+ "ok": false,
+ "error": {
+  "code": "expired_code",
+  "message": "That booking code has expired."
+ }
+}

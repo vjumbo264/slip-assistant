@@ -1,0 +1,220 @@
+{
+ "version": 1,
+ "tools": [
+  {
+   "name": "load_code",
+   "kind": "device",
+   "description": "Load a SportyBet booking code the user gave you. Replaces the working slip.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "description": "The booking code exactly as the user typed it",
+      "minLength": 3,
+      "maxLength": 30
+     }
+    },
+    "required": [
+     "code"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "build_code",
+   "kind": "device",
+   "description": "Create a new SportyBet booking code from the working slip. Only call after the slip is final.",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "edit_slip",
+   "kind": "cloud",
+   "description": "Change the working slip. Pass a list of operations in order.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "operations": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+       "type": "object",
+       "properties": {
+        "op": {
+         "enum": [
+          "remove",
+          "keep",
+          "remove_first",
+          "remove_last",
+          "trim",
+          "split",
+          "total"
+         ]
+        },
+        "filter": {
+         "type": "object",
+         "description": "For remove/keep. Keys: team, league, market, date (YYYY-MM-DD), day (weekday), status (started, live, ended, not started), positions (list of 1-based numbers)"
+        },
+        "count": {
+         "type": "integer",
+         "description": "For remove_first, remove_last, split"
+        },
+        "targetOdds": {
+         "type": "number",
+         "description": "For trim: aim for about this total odds"
+        }
+       },
+       "required": [
+        "op"
+       ]
+      }
+     }
+    },
+    "required": [
+     "operations"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "analyze_slip",
+   "kind": "cloud",
+   "description": "Get our probabilities for the working slip: each pick's chance, total odds and the chance that all rated picks win.",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "get_ratings",
+   "kind": "cloud",
+   "description": "Get our upcoming Premier League match probabilities (home, draw, away).",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "list_games",
+   "kind": "device",
+   "description": "Look up upcoming games and odds on SportyBet. May be unavailable.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "league": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string",
+      "description": "YYYY-MM-DD"
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "show_slip",
+   "kind": "ui",
+   "description": "Show the working slip to the user as a card. Numbers come from the slip, you cannot change them.",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "show_code",
+   "kind": "ui",
+   "description": "Show the newest booking code as a card with Copy and Open buttons.",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "show_matches",
+   "kind": "ui",
+   "description": "Show upcoming matches as a list.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "source": {
+      "enum": [
+       "ratings",
+       "games"
+      ]
+     }
+    },
+    "required": [
+     "source"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "show_compare",
+   "kind": "ui",
+   "description": "Show the slip before and after your last edit.",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "show_choices",
+   "kind": "ui",
+   "description": "Show 2 to 4 quick-reply buttons the user can tap.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "options": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+       "type": "string",
+       "maxLength": 40
+      }
+     }
+    },
+    "required": [
+     "options"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "show_warning",
+   "kind": "ui",
+   "description": "Show a short plain-language caution to the user.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "maxLength": 300
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ]
+}

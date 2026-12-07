@@ -1,0 +1,29 @@
+{
+ "eventId": "sr:match:50000001",
+ "marketId": "1",
+ "specifier": "",
+ "outcomeId": "1",
+ "sportId": "sr:sport:1",
+ "gameId": "00001",
+ "homeTeam": "Everton",
+ "awayTeam": "Fulham",
+ "league": "Premier League",
+ "leagueId": "sr:tournament:17",
+ "country": "England",
+ "kickoffMs": 1796565600000,
+ "kickoffUtc": "2026-12-06T14:00:00.000Z",
+ "kickoffWat": "2026-12-06T15:00:00.000+01:00",
+ "marketName": "1X2",
+ "pick": "Home",
+ "label": "Everton win",
+ "odds": -1,
+ "eventStatus": "not_started",
+ "matchStatus": "Not start",
+ "available": true,
+ "prediction": {
+  "status": "rated",
+  "probability": 0.42,
+  "predictedOutcome": "H",
+  "closeMatch": false
+ }
+}

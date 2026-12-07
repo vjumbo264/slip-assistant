@@ -1,0 +1,12 @@
+{
+ "v": 1,
+ "type": "chat.send",
+ "id": "m3",
+ "text": "Build the new code",
+ "action": {
+  "name": "choice",
+  "args": {
+   "label": "Build"
+  }
+ }
+}

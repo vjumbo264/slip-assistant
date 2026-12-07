@@ -1,0 +1,13 @@
+{
+ "type": "choices",
+ "options": [
+  {
+   "label": "Remove started games",
+   "send": "Remove the games that already started"
+  },
+  {
+   "label": "Make it safer",
+   "send": "Make this slip safer"
+  }
+ ]
+}

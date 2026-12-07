@@ -1,0 +1,11 @@
+{
+ "v": 1,
+ "type": "ui.block",
+ "id": "b2",
+ "block": {
+  "type": "hologram",
+  "payload": {
+   "a": 1
+  }
+ }
+}
