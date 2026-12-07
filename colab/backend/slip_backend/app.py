@@ -154,6 +154,12 @@ def create_app(cfg: Config | None = None, llm=None, cloud: CloudClient | None = 
                     fut = session.pending.get(msg.get("request_id"))
                     if fut and not fut.done():
                         fut.set_result(msg)
+                elif kind == "chat.new":
+                    t = state["turn"]
+                    if t:
+                        t.cancel()
+                    session.reset()
+                    await _send({"type": "slip.state", "slip": None})
                 elif kind == "chat.cancel":
                     t = state["turn"]
                     if t:

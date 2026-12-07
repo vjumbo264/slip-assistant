@@ -15,6 +15,7 @@ The notebook creates a random session token (32 bytes, url-safe). Every HTTP cal
 |---|---|
 | `chat.send` | `id`, `text`, optional `history` (last turns), optional `working_slip` (last `slip.state` the app saw, restores state after reconnect), optional `action` (structured tap, also sent as `text`) |
 | `tool.result` | `request_id`, `ok`, `result` (normalized slip or build result) or `error {code, message}` |
+| `chat.new` | none. Clears the working slip and ratings (New chat). The backend answers with `slip.state` null |
 | `chat.cancel` | optional `id` |
 | `session.disconnect` | none |
 | `ping` | none |

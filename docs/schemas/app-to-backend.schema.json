@@ -23,6 +23,7 @@
          "result": {},
          "error": {"type": "object", "required": ["code", "message"], "properties": {"code": {"enum": ["invalid_code", "expired_code", "empty_slip", "unreachable", "blocked", "not_available", "internal"]}, "message": {"type": "string"}}}
        }}},
+    {"if": {"properties": {"type": {"const": "chat.new"}}, "required": ["type"]}, "then": {}},
     {"if": {"properties": {"type": {"const": "chat.cancel"}}, "required": ["type"]}, "then": {"properties": {"id": {"type": "string"}}}}
   ]
 }

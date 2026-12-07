@@ -55,3 +55,8 @@ class Session:
         self.working_slip = slip
         self.analysis = None
         self.analysis_for = None
+
+    def reset(self) -> None:
+        self.working_slip = self.before_slip = self.analysis = self.analysis_for = self.last_code = self.parts = None
+        self.ratings = self.games = None
+        self.ledger = NumberLedger()

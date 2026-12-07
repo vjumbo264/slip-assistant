@@ -228,5 +228,10 @@
   "file": "invalid/slip_missing_total.json",
   "schema": "slip.schema.json",
   "valid": false
+ },
+ {
+  "file": "valid/app_chat_new.json",
+  "schema": "app-to-backend.schema.json",
+  "valid": true
  }
 ]

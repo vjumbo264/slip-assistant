@@ -105,3 +105,16 @@ def test_idle_auto_release(make):
     with client:  # runs lifespan
         time.sleep(0.4)
     assert app.state.released_calls == [1] and "idle" in app.state.runtime["release_note"]
+
+
+def test_chat_new_resets_slip(make):
+    from conftest import SLIP
+    client, app, s = make([])
+    s.set_slip(SLIP)
+    with client.websocket_connect("/ws", headers=hdr(s)) as ws:
+        ws.receive_text()
+        assert json.loads(ws.receive_text())["type"] == "slip.state"
+        send(ws, type="chat.new")
+        ev = json.loads(ws.receive_text())
+        assert ev["type"] == "slip.state" and ev["slip"] is None
+    assert s.working_slip is None
