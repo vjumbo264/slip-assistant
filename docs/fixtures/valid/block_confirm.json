@@ -1,8 +1,0 @@
-{
- "type": "confirm",
- "question": "Build a new code from the remaining 2 games?",
- "yesLabel": "Build it",
- "noLabel": "Not now",
- "yesSend": "Yes, build the new code",
- "noSend": "No, leave it"
-}

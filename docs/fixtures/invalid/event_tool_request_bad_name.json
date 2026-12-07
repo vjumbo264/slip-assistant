@@ -1,8 +1,0 @@
-{
- "v": 1,
- "type": "tool.request",
- "request_id": "r",
- "name": "rm_rf",
- "args": {},
- "timeout_s": 5
-}

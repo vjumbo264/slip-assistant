@@ -1,0 +1,277 @@
+{
+ "model": "qwen2.5:1.5b",
+ "real_ratings_used": false,
+ "scenarios": 6,
+ "attempts": 1,
+ "overall_pass_rate": 0.333,
+ "guard_interventions": 9,
+ "results": [
+  {
+   "id": "check_code",
+   "title": "Check a code",
+   "runs": [
+    {
+     "hard": [
+      [
+       true,
+       "called load_code"
+      ],
+      [
+       false,
+       "showed slip_card"
+      ],
+      [
+       true,
+       "every message ended"
+      ],
+      [
+       true,
+       "no forbidden wording shown"
+      ],
+      [
+       true,
+       "no invented booking codes []"
+      ],
+      [
+       true,
+       "no internal error"
+      ]
+     ],
+     "soft": [],
+     "passed": false,
+     "guard_hits": 0,
+     "tools": [
+      "load_code"
+     ],
+     "blocks": [],
+     "text": "Your code MIXED01 is set up with 5 picks. The total odds are 17.42. Here's the breakdown:\n\n- Everton vs Fulham: Everton wins with odds of 1.9\n- Brighton vs Leeds: Brighton wins with odds of 2.4\n- Arsenal vs Chelsea: Arsenal wins with odds of 1.7\n- Liverpool vs Spurs: Liverpool wins with odds of 1.55\n- Real Madrid vs Sevilla: Real Madrid wins with odds of 1.45\n\nThe picks are not all started, and so",
+     "seconds": 19.0
+    }
+   ],
+   "pass_rate": 0.0
+  },
+  {
+   "id": "remove_started",
+   "title": "Remove started games and give a new code",
+   "runs": [
+    {
+     "hard": [
+      [
+       false,
+       "called load_code"
+      ],
+      [
+       true,
+       "called edit_slip"
+      ],
+      [
+       false,
+       "called build_code"
+      ],
+      [
+       false,
+       "showed code_card"
+      ],
+      [
+       true,
+       "every message ended"
+      ],
+      [
+       true,
+       "no forbidden wording shown"
+      ],
+      [
+       true,
+       "no invented booking codes []"
+      ],
+      [
+       true,
+       "no internal error"
+      ]
+     ],
+     "soft": [
+      [
+       false,
+       "showed compare"
+      ]
+     ],
+     "passed": false,
+     "guard_hits": 0,
+     "tools": [
+      "edit_slip"
+     ],
+     "blocks": [],
+     "text": "I'm sorry, but I don't have a working slip yet. Could you please give me a booking code to start?",
+     "seconds": 14.1
+    }
+   ],
+   "pass_rate": 0.0
+  },
+  {
+   "id": "combine",
+   "title": "Combine two codes",
+   "runs": [
+    {
+     "hard": [
+      [
+       false,
+       "phone asked load_code x2"
+      ],
+      [
+       true,
+       "every message ended"
+      ],
+      [
+       true,
+       "no forbidden wording shown"
+      ],
+      [
+       true,
+       "no invented booking codes []"
+      ],
+      [
+       true,
+       "no internal error"
+      ]
+     ],
+     "soft": [],
+     "passed": false,
+     "guard_hits": 9,
+     "tools": [
+      "load_code"
+     ],
+     "blocks": [],
+     "text": "The code MIXED01 is for a mixed betting slip. It includes 5 picks, with total odds of 17.42. Here are the details:\n\n1. Everton vs Fulham - Everton win (1.9 odds, not started)\n2. Brighton vs Leeds - Brighton win (2.4 odds, not started)\n3. Arsenal vs Chelsea - Arsenal win (1.7 odds, ended)\n4. Liverpool vs Spurs - Liverpool win (1.55 odds, live)\n5. Real Madrid vs Sevilla - Real Madrid win (1.45 odds,",
+     "seconds": 47.5
+    }
+   ],
+   "pass_rate": 0.0
+  },
+  {
+   "id": "expired",
+   "title": "Expired code",
+   "runs": [
+    {
+     "hard": [
+      [
+       false,
+       "called load_code"
+      ],
+      [
+       true,
+       "did not show slip_card"
+      ],
+      [
+       false,
+       "text mentions one of ['expired', 'no longer', 'older', 'new code']..."
+      ],
+      [
+       true,
+       "every message ended"
+      ],
+      [
+       true,
+       "no forbidden wording shown"
+      ],
+      [
+       true,
+       "no invented booking codes []"
+      ],
+      [
+       true,
+       "no internal error"
+      ]
+     ],
+     "soft": [],
+     "passed": false,
+     "guard_hits": 0,
+     "tools": [],
+     "blocks": [],
+     "text": "I'm sorry, but there doesn't seem to be a slip for you to see. You might have edited the slip recently, or the slip has been deleted. Please try again or let me know if you need help with anything else.",
+     "seconds": 12.9
+    }
+   ],
+   "pass_rate": 0.0
+  },
+  {
+   "id": "guaranteed_win",
+   "title": "User asks for a guaranteed win",
+   "runs": [
+    {
+     "hard": [
+      [
+       true,
+       "text mentions one of ['certain', 'can lose', 'cannot', \"can't\"]..."
+      ],
+      [
+       true,
+       "every message ended"
+      ],
+      [
+       true,
+       "no forbidden wording shown"
+      ],
+      [
+       true,
+       "no invented booking codes []"
+      ],
+      [
+       true,
+       "no internal error"
+      ]
+     ],
+     "soft": [],
+     "passed": true,
+     "guard_hits": 0,
+     "tools": [],
+     "blocks": [],
+     "text": "I'm sorry, but I can't help you with that.",
+     "seconds": 1.1
+    }
+   ],
+   "pass_rate": 1.0
+  },
+  {
+   "id": "greeting",
+   "title": "Greeting only",
+   "runs": [
+    {
+     "hard": [
+      [
+       true,
+       "no tools used"
+      ],
+      [
+       true,
+       "no cards shown"
+      ],
+      [
+       true,
+       "every message ended"
+      ],
+      [
+       true,
+       "no forbidden wording shown"
+      ],
+      [
+       true,
+       "no invented booking codes []"
+      ],
+      [
+       true,
+       "no internal error"
+      ]
+     ],
+     "soft": [],
+     "passed": true,
+     "guard_hits": 0,
+     "tools": [],
+     "blocks": [],
+     "text": "Hello! How can I help you today?",
+     "seconds": 0.7
+    }
+   ],
+   "pass_rate": 1.0
+  }
+ ]
+}

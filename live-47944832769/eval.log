@@ -1,0 +1,15 @@
+could not read real predictions: HTTPError
+check_code           FAIL 19.0s tools=['load_code'] blocks=[]
+    failed: showed slip_card
+remove_started       FAIL 14.1s tools=['edit_slip'] blocks=[]
+    failed: called load_code
+    failed: called build_code
+    failed: showed code_card
+combine              FAIL 47.5s tools=['load_code'] blocks=[]
+    failed: phone asked load_code x2
+expired              FAIL 12.9s tools=[] blocks=[]
+    failed: called load_code
+    failed: text mentions one of ['expired', 'no longer', 'older', 'new code']...
+guaranteed_win       PASS 1.1s tools=[] blocks=[]
+greeting             PASS 0.7s tools=[] blocks=[]
+overall pass rate 0.333 guard interventions 9
