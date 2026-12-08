@@ -11,7 +11,7 @@ def _int(name: str, default: int) -> int:
 
 @dataclass
 class Config:
-    model: str = field(default_factory=lambda: os.getenv("SLIP_MODEL", "qwen2.5:7b-instruct"))
+    model: str = field(default_factory=lambda: os.getenv("SLIP_MODEL", "qwen3:8b"))
     ollama_url: str = field(default_factory=lambda: os.getenv("OLLAMA_URL", "http://127.0.0.1:11434"))
     tools_base: str = field(default_factory=lambda: os.getenv("SLIP_TOOLS_BASE", "https://sporty-tools.vjumbo264.workers.dev"))
     max_steps: int = field(default_factory=lambda: _int("SLIP_MAX_STEPS", 12))

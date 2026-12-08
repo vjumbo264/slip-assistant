@@ -21,7 +21,7 @@ def test_links_carry_url_and_token():
 
 
 def test_model_choice():
-    assert launcher.choose_model("Tesla T4", 15360) == ("qwen2.5:7b-instruct", None)
+    assert launcher.choose_model("Tesla T4", 15360) == ("qwen3:8b", None)
     m, w = launcher.choose_model("Small GPU", 8000); assert m == launcher.DEFAULT_CPU_MODEL and "smaller" in w
     m, w = launcher.choose_model(None, None); assert "No graphics card" in w
     assert launcher.choose_model(None, None, "llama3.1:8b") == ("llama3.1:8b", None)

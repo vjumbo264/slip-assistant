@@ -17,6 +17,8 @@ class OllamaLLM:
     async def chat_stream(self, messages: list[dict], tools: list[dict]) -> AsyncIterator[dict]:
         payload = {"model": self.model, "messages": messages, "tools": tools, "stream": True,
                    "options": {"num_ctx": self.num_ctx, "temperature": self.temperature}}
+        if self.model.startswith("qwen3"):
+            payload["think"] = False  # Qwen3 thinks by default: slow, and the reasoning text is not for the user
         try:
             async with self.client.stream("POST", self.base + "/api/chat", json=payload) as r:
                 if r.status_code != 200:

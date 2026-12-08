@@ -32,7 +32,10 @@ FOLLOW = [  # with a slip already loaded, history says so
 
 
 def ask(client, base, model, messages):
-    r = client.post(base + "/api/chat", json={"model": model, "messages": messages, "tools": ollama_tools(), "stream": False, "options": {"temperature": 0.2, "num_ctx": 4096}}, timeout=600)
+    payload = {"model": model, "messages": messages, "tools": ollama_tools(), "stream": False, "options": {"temperature": 0.2, "num_ctx": 4096}}
+    if model.startswith("qwen3"):
+        payload["think"] = False
+    r = client.post(base + "/api/chat", json=payload, timeout=600)
     r.raise_for_status()
     return r.json()["message"]
 

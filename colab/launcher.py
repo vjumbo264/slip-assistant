@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(HERE, "backend"))
 
 PORT = 8765
 APP_PACKAGE = "com.motionsalt.slipassistant"
-DEFAULT_GPU_MODEL = "qwen2.5:7b-instruct"
+DEFAULT_GPU_MODEL = "qwen3:8b"
 DEFAULT_CPU_MODEL = "qwen2.5:3b-instruct"
 TUNNEL_RE = re.compile(r"https://[a-z0-9-]+\.trycloudflare\.com")
 
