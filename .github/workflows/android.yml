@@ -20,7 +20,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.9" }
       - name: Unit tests
-        run: gradle --no-daemon --console=plain :app:testDebugUnitTest 2>&1 | tee test.log; exit ${PIPESTATUS[0]}
+        run: |
+          gradle --no-daemon --console=plain :app:testDebugUnitTest 2>&1 | tee test.log; rc=${PIPESTATUS[0]}
+          if [ $rc -ne 0 ] && grep -q 'Failed to fetch maven artifact' test.log; then echo 'retrying after Robolectric download failure'; gradle --no-daemon --console=plain :app:testDebugUnitTest 2>&1 | tee test.log; rc=${PIPESTATUS[0]}; fi
+          exit $rc
       - name: Decode keystore
         run: echo "${{ secrets.KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/release.p12"
       - name: Build signed release APKs
