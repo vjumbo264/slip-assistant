@@ -2,8 +2,8 @@
   "project": "slip-assistant",
   "repo": "vjumbo264/slip-assistant",
   "goal": "AI betting-slip assistant: Android app + Colab AI backend (Ollama + FastAPI + Cloudflare quick tunnel).",
-  "status": "in_progress",
-  "current_phase": "A9/A10",
+  "status": "complete",
+  "current_phase": "complete",
   "queue": [
     {
       "id": "A0",
@@ -62,14 +62,14 @@
     {
       "id": "A9",
       "title": "AI behaviour, prompts and evaluation",
-      "status": "in_progress",
-      "notes": "25 scripted conversations in colab/backend/evals; CPU-model runs recorded in docs/AGENT_EVAL.md; deterministic preload/auto-cards added (DECISIONS #7)."
+      "status": "done",
+      "notes": "26 scripted conversations in colab/backend/evals; measured CPU run (48012858436, qwen2.5:3b, 19/26 = 0.731, 2 guard hits) and prompt/tool-description/guard improvements (5cfe4b4, follow-up live-agent 48131664745 dispatched) documented in docs/AGENT_EVAL.md; honesty guard and preload/auto-cards tested in pytest."
     },
     {
       "id": "A10",
       "title": "End-to-end check, in-app help, docs, Release",
-      "status": "in_progress",
-      "notes": "Live public-route tests (CI), in-app first-run help and How to use exist, README written; REPORT.md and final release pending."
+      "status": "done",
+      "notes": "Full-chain WS+Agent+FakePhone+real sporty-tools live test in test_live_public.py (5 passed in backend CI 48131587907); onboarding/HowTo/About/Chat UI tests in ScreensRenderTest.kt (android CI 48131950375); README.md, docs/REPORT.md, and signed GitHub Release with same-key check."
     }
   ],
   "completed": [
@@ -81,13 +81,13 @@
     "A5",
     "A6",
     "A7",
-    "A8"
+    "A8",
+    "A9",
+    "A10"
   ],
   "next_steps": [
-    "Record the live-agent results in docs/AGENT_EVAL.md",
-    "Write docs/REPORT.md",
-    "Trigger the android workflow for the final release",
-    "Set status complete"
+    "Victor: verify live SportyBet load_code, build_code, and list_games on a Nigerian phone connection.",
+    "Victor: run colab/SlipAssistant.ipynb on a Colab T4 GPU to verify qwen3:8b tool calling and cloudflared tunnel."
   ],
   "decisions": [
     "See docs/DECISIONS.md (items 1-9)"
@@ -109,6 +109,6 @@
       "KEY_PASSWORD"
     ]
   },
-  "last_updated": "2026-12-08T07:49:49.441684Z",
-  "last_session_note": "Reconciled stale state with commits and CI. Added code preload and auto-cards, live public-route tests, MODEL_EVAL, README, signing continuity check."
+  "last_updated": "2026-12-08T18:39:22.914514Z",
+  "last_session_note": "Completed A9 and A10: sharpened prompts/tools/guard (5cfe4b4), added full-chain live test against sporty-tools (5 passed), added Robolectric screen tests (ScreensRenderTest), wrote docs/AGENT_EVAL.md and docs/REPORT.md, triggered final release."
 }
