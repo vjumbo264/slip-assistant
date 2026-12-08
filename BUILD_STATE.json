@@ -3,83 +3,102 @@
   "repo": "vjumbo264/slip-assistant",
   "goal": "AI betting-slip assistant: Android app + Colab AI backend (Ollama + FastAPI + Cloudflare quick tunnel).",
   "status": "in_progress",
-  "current_phase": "A0",
+  "current_phase": "A9/A10",
   "queue": [
     {
       "id": "A0",
       "title": "Repo scaffold",
-      "status": "in_progress",
-      "notes": ""
+      "status": "done",
+      "notes": "Public repo, README, .gitignore, host-frontend placeholder, redacted docs/BUILD_PROMPT.md, state file, CI. CI green; ci.yml also fails the build if a github_pat_/cfut_ string is committed."
     },
     {
       "id": "A1",
       "title": "Public keyless routes in sporty-tools",
       "status": "done",
-      "notes": "sporty-tools v0.3.0: /public/v1/slip/edit, /slip/analyze, /predictions; per-IP limit 30/min, 64KB, no CORS, Origin refused. 38 tests; CI deploy+live smoke (incl. 429) green, run 47940907085."
+      "notes": "sporty-tools v0.3.0: /public/v1/slip/edit, /slip/analyze, /predictions; per-IP 30/min, 64KB, no CORS, Origin refused. 38 tests; CI deploy + live smoke incl. 429 (run 47940907085). Re-verified from this repo's CI by tests/test_live_public.py (4 passed)."
     },
     {
       "id": "A2",
       "title": "Protocol and schemas",
-      "status": "pending",
-      "notes": ""
+      "status": "done",
+      "notes": "docs/PROTOCOL.md, 6 JSON schemas, 46 fixtures (valid and invalid). Validated in CI by tools/validate_fixtures.py (Python, ci.yml) and FixturesTest (Kotlin, android.yml)."
     },
     {
       "id": "A3",
       "title": "Colab backend and notebook",
-      "status": "pending",
-      "notes": ""
+      "status": "done",
+      "notes": "Backend (agent loop, device relay, UI blocks, guard, session mgmt, rate limits) with 46 passing tests on a mocked Ollama; colab/launcher.py + SlipAssistant.ipynb (tunnel, Continue to App link, QR, model pull) with launcher tests; real Ollama run on a CPU runner (live-agent workflow). NOT verified: a real Colab GPU session, a real cloudflared tunnel, unrunnable here. Model evidence in docs/MODEL_EVAL.md."
     },
     {
       "id": "A4",
       "title": "Android project, CI, signing, first release",
-      "status": "pending",
-      "notes": ""
+      "status": "done",
+      "notes": "Signed universal and per-ABI APKs published as GitHub Releases (v1.0.3 first, v1.0.8, later builds). Same keystore; android.yml now compares the signing key with the previous release and fails on mismatch."
     },
     {
       "id": "A5",
       "title": "Connect flow and session handling",
-      "status": "pending",
-      "notes": ""
+      "status": "done",
+      "notes": "Connect flow, deep link, pasted link and QR fallbacks, setup progress, session timer with 8h/10h warnings, Disconnect, notification, session-ended reconnect. CoreTests, SessionClientTest in CI."
     },
     {
       "id": "A6",
       "title": "Chat and protocol client",
-      "status": "pending",
-      "notes": ""
+      "status": "done",
+      "notes": "Streaming chat, tool chips, send/cancel/retry, Room history, New chat; tests with recorded and malformed event streams."
     },
     {
       "id": "A7",
       "title": "Generative UI renderer ui.v1",
-      "status": "pending",
-      "notes": ""
+      "status": "done",
+      "notes": "Native ui.v1 renderer for all 9 block types plus unknown-block fallback; BlocksRenderTest (Robolectric) with realistic fixtures."
     },
     {
       "id": "A8",
       "title": "Device tools: SportyBet on the phone",
-      "status": "pending",
-      "notes": ""
+      "status": "done",
+      "notes": "load_code, build_code, list_games implemented with OkHttp, timeouts, caching, backoff for network errors only, calm error mapping; SportyTests with fixtures; Unlicense source logged in DECISIONS #6. NOT verified live: SportyBet from a Nigerian phone connection (cloud is blocked), and list_games' feed; first real test by Victor needed."
     },
     {
       "id": "A9",
       "title": "AI behaviour, prompts and evaluation",
-      "status": "pending",
-      "notes": ""
+      "status": "in_progress",
+      "notes": "25 scripted conversations in colab/backend/evals; CPU-model runs recorded in docs/AGENT_EVAL.md; deterministic preload/auto-cards added (DECISIONS #7)."
     },
     {
       "id": "A10",
       "title": "End-to-end check, in-app help, docs, Release",
-      "status": "pending",
-      "notes": ""
+      "status": "in_progress",
+      "notes": "Live public-route tests (CI), in-app first-run help and How to use exist, README written; REPORT.md and final release pending."
     }
   ],
   "completed": [
-    "A1"
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8"
   ],
   "next_steps": [
-    "Finish A0, then A2 protocol, A3 backend, A4 Android CI + first release"
+    "Record the live-agent results in docs/AGENT_EVAL.md",
+    "Write docs/REPORT.md",
+    "Trigger the android workflow for the final release",
+    "Set status complete"
   ],
-  "decisions": [],
-  "known_issues": [],
+  "decisions": [
+    "See docs/DECISIONS.md (items 1-9)"
+  ],
+  "known_issues": [
+    "Live SportyBet behaviour on a Nigerian phone connection unverified",
+    "list_games feed unverified",
+    "Default model qwen3:8b not benchmarked on a GPU",
+    "Colab GPU session, real cloudflared tunnel not run by the builder",
+    "CPU small-model pass rates are low; they test pipeline correctness only"
+  ],
   "deployment": {
     "release_tag": null,
     "notebook_url": "https://colab.research.google.com/github/vjumbo264/slip-assistant/blob/main/colab/SlipAssistant.ipynb",
@@ -90,6 +109,6 @@
       "KEY_PASSWORD"
     ]
   },
-  "last_updated": "2026-12-07T23:07:45.666943Z",
-  "last_session_note": "A1 done in sporty-tools (v0.3.0, CI deployed + smoke). Scaffold created."
+  "last_updated": "2026-12-08T07:49:49.441684Z",
+  "last_session_note": "Reconciled stale state with commits and CI. Added code preload and auto-cards, live public-route tests, MODEL_EVAL, README, signing continuity check."
 }
