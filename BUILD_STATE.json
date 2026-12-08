@@ -100,7 +100,7 @@
     "CPU small-model pass rates are low; they test pipeline correctness only"
   ],
   "deployment": {
-    "release_tag": null,
+    "release_tag": "v1.0.13",
     "notebook_url": "https://colab.research.google.com/github/vjumbo264/slip-assistant/blob/main/colab/SlipAssistant.ipynb",
     "secret_names": [
       "KEYSTORE_B64",
@@ -109,6 +109,6 @@
       "KEY_PASSWORD"
     ]
   },
-  "last_updated": "2026-12-08T18:39:22.914514Z",
+  "last_updated": "2026-12-08T18:42:52.224040Z",
   "last_session_note": "Completed A9 and A10: sharpened prompts/tools/guard (5cfe4b4), added full-chain live test against sporty-tools (5 passed), added Robolectric screen tests (ScreensRenderTest), wrote docs/AGENT_EVAL.md and docs/REPORT.md, triggered final release."
 }
