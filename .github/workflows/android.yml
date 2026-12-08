@@ -47,19 +47,21 @@ jobs:
       - name: Verify signature
         run: |
           APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1)
-          for f in dist/*.apk; do $APKSIGNER verify --print-certs "$f" | grep -E "Signer #1 certificate SHA-256" ; done | sort -u
+          for f in dist/*.apk; do $APKSIGNER verify -v --print-certs "$f" 2>&1 | grep -E "certificate SHA-256 digest" | head -1; done | sort -u
       - name: Same signing key as the previous release (so it installs over it)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1)
-          fp() { $APKSIGNER verify --print-certs "$1" | grep -m1 "Signer #1 certificate SHA-256" | awk '{print $NF}'; }
+          fp() { $APKSIGNER verify -v --print-certs "$1" 2>&1 | grep -m1 "certificate SHA-256 digest" | awk '{print $NF}'; }
           PREV=$(gh release list --limit 1 --json tagName -q '.[0].tagName' || true)
           NEW=$(fp dist/*universal.apk)
+          [ -n "$NEW" ] || { echo "could not read this build's signing key" | tee signing.log; tools/publish_results.sh signing-${{ github.run_id }} signing.log; exit 1; }
           if [ -z "$PREV" ]; then echo "no previous release"; echo "first release; key $NEW" > signing.log
           else
             mkdir -p prev && gh release download "$PREV" -p '*universal.apk' -D prev
             OLD=$(fp prev/*universal.apk)
+            [ -n "$OLD" ] || { echo "could not read the previous key" | tee signing.log; tools/publish_results.sh signing-${{ github.run_id }} signing.log; exit 1; }
             echo "previous $PREV key $OLD" > signing.log; echo "this build key $NEW" >> signing.log
             if [ "$OLD" = "$NEW" ]; then echo "MATCH: installs over $PREV" >> signing.log; else echo "MISMATCH" >> signing.log; fi
           fi
