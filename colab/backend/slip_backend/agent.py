@@ -19,6 +19,9 @@ from .tools import DEVICE_TOOLS, LABELS, UI_TOOLS, ollama_tools, validate_call
 
 Emit = Callable[[dict], Awaitable[None]]
 
+CODE_RE = re.compile(r"\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{6,8}\b")
+ADD_RE = re.compile(r"\b(add|combine|merge|plus|together)\b", re.I)
+
 _SCHEMA_DIR = pathlib.Path(__file__).with_name("schemas")
 _schemas = {p.name: json.loads(p.read_text()) for p in _SCHEMA_DIR.glob("*.schema.json")}
 _registry = Registry().with_resources([(n, Resource.from_contents(s)) for n, s in _schemas.items()] + [(s["$id"], Resource.from_contents(s)) for s in _schemas.values()])
@@ -116,6 +119,14 @@ class Agent:
         return s.working_slip
 
     async def t_load_code(self, s: Session, a: dict) -> dict:
+        done = getattr(s, "turn_loaded", None) or {}
+        prior = done.get(a["code"].strip())
+        if prior is True and s.working_slip:
+            out = summarize_slip(s.working_slip)
+            out["note"] = "This code is already loaded. Do not load it again."
+            return out
+        if isinstance(prior, dict):  # already tried this turn and failed: do not hit SportyBet again
+            return {**prior, "note": "Already tried just now. Tell the user what went wrong."}
         res = await self.device_call(s, "load_code", {"code": a["code"].strip()})
         if not res.get("ok"):
             e = res.get("error") or {}
@@ -276,6 +287,8 @@ class Agent:
         tools = ollama_tools()
         guard = StreamGuard(s.ledger)
         invalid, seen, spoke = 0, {}, False
+        used: list[str] = []
+        s.turn_loaded = {}
 
         async def say(chunks: list[str]) -> None:
             nonlocal spoke
@@ -285,6 +298,8 @@ class Agent:
                     await s.emit({"type": "message.delta", "id": msg_id, "text": c})
 
         try:
+            if self.cfg.preload_codes:
+                await self._preload(s, text, messages, used)
             for step in range(self.cfg.max_steps):
                 content, calls, hold = "", [], None
                 async for item in self.llm.chat_stream(messages, tools):
@@ -328,8 +343,11 @@ class Agent:
                     if show_chip:
                         await s.emit({"type": "tool.start", "id": tid, "name": name, "label": LABELS[name]})
                     result = await self.run_tool(s, name, args)
+                    ok = '"error"' not in result[:12]
+                    if ok:
+                        used.append(name)
                     if show_chip:
-                        await s.emit({"type": "tool.end", "id": tid, "name": name, "ok": '"error"' not in result[:12]})
+                        await s.emit({"type": "tool.end", "id": tid, "name": name, "ok": ok})
                     messages.append({"role": "tool", "tool_name": name, "content": result})
             else:
                 await say([" I ran out of steps before finishing. Tell me what to do next and I will carry on."])
@@ -337,7 +355,59 @@ class Agent:
             await s.emit({"type": "error", "code": "model_failed", "message": "The AI had a problem and could not finish. Please try again."})
         except asyncio.CancelledError:
             raise
+        if self.cfg.auto_cards:
+            try:
+                await self._auto_cards(s, used, spoke, say)
+            except Exception:
+                pass  # cards are a convenience; never break the reply
         await self._finish(s, msg_id)
+
+    async def _preload(self, s: Session, text: str, messages: list[dict], used: list[str]) -> None:
+        """If the user typed a booking code, load it right away (the phone does the request). The model then
+        starts from the loaded slip instead of having to remember to call load_code."""
+        codes = list(dict.fromkeys(CODE_RE.findall(text)))[:2]
+        for i, code in enumerate(codes):
+            args = {"code": code}
+            if s.working_slip and ADD_RE.search(text) and code != (s.working_slip.get("code") or ""):
+                args["add"] = True
+            elif s.working_slip and code == (s.working_slip.get("code") or "") and not ADD_RE.search(text):
+                s.turn_loaded[code] = True  # same code as the slip already in hand
+                continue
+            tid = "t" + uuid.uuid4().hex[:8]
+            await s.emit({"type": "tool.start", "id": tid, "name": "load_code", "label": LABELS["load_code"]})
+            result = await self.run_tool(s, "load_code", args)
+            ok = '"error"' not in result[:12]
+            await s.emit({"type": "tool.end", "id": tid, "name": "load_code", "ok": ok})
+            if ok:
+                used.append("load_code")
+                s.turn_loaded[code] = True
+            else:
+                try:
+                    s.turn_loaded[code] = json.loads(result)
+                except ValueError:
+                    s.turn_loaded[code] = {"error": "The code could not be loaded."}
+            messages.append({"role": "assistant", "content": "", "tool_calls": [{"function": {"name": "load_code", "arguments": args}}]})
+            messages.append({"role": "tool", "tool_name": "load_code", "content": result})
+
+    async def _auto_cards(self, s: Session, used: list[str], spoke: bool, say) -> None:
+        """Show the cards the work calls for if the model forgot. Numbers come from state, never from the model."""
+        names = set(used)
+        shown_ui = names & {"show_slip", "show_code", "show_matches", "show_compare"}
+        changed = names & {"load_code", "edit_slip", "build_code"}
+        if not changed:
+            return
+        added = False
+        if "edit_slip" in names and "show_compare" not in names and not s.parts and s.before_slip and s.working_slip:
+            if '"error"' not in (await self.run_tool(s, "show_compare", {}))[:12]:
+                added = True
+        if "build_code" in names and "show_code" not in names and s.last_code:
+            if '"error"' not in (await self.run_tool(s, "show_code", {}))[:12]:
+                added = True
+        if "show_slip" not in names and "show_code" not in names and "build_code" not in names and s.working_slip and not (shown_ui - {"show_compare"}):
+            if '"error"' not in (await self.run_tool(s, "show_slip", {}))[:12]:
+                added = True
+        if added and not spoke:
+            await say(["Here is the result. The cards show the details."])
 
     async def _finish(self, s: Session, msg_id: str) -> None:
         await s.emit({"type": "message.end", "id": msg_id})

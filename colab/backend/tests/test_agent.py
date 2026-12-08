@@ -59,7 +59,7 @@ def test_expired_code_is_explained_not_crashed(make):
 
 
 def test_phone_silent_times_out(make):
-    cfg = Config(); cfg.device_timeout_s = 1
+    cfg = Config(preload_codes=False, auto_cards=False); cfg.device_timeout_s = 1
     client, app, s = make([[call("load_code", code="ABC123")], [{"content": "I could not reach SportyBet from your phone."}]], cfg=cfg)
     with client.websocket_connect("/ws", headers=hdr(s)) as ws:
         ws.receive_text()
@@ -151,3 +151,79 @@ def test_combine_two_codes(make):
         ev = converse(ws, "check ABC123 then add ZZZ999", phone)
     slips = [e["slip"] for e in ev if e["type"] == "slip.state"]
     assert len(slips[0]["selections"]) == 3 and len(slips[-1]["selections"]) == 4
+
+
+# ---- deterministic helpers (preload of typed codes, automatic cards) ----
+
+def test_preload_loads_typed_code_without_model_calling_the_tool(make):
+    cfg = Config(auto_cards=False)
+    client, app, s = make([[{"content": "It has 3 picks."}]], cfg=cfg)
+    with client.websocket_connect("/ws", headers=hdr(s)) as ws:
+        ws.receive_text()
+        ev = converse(ws, "Check my code ABC123", phone_ok)
+    assert [e["name"] for e in ev if e["type"] == "tool.request"] == ["load_code"]
+    msgs = app.state.agent.llm.calls[0]
+    assert msgs[-2]["tool_calls"][0]["function"]["name"] == "load_code" and msgs[-1]["role"] == "tool"
+    assert s.working_slip is not None
+
+
+def test_model_loading_the_same_code_again_does_not_hit_the_phone_twice(make):
+    cfg = Config(auto_cards=False)
+    client, app, s = make([[call("load_code", code="ABC123")], [{"content": "Done."}]], cfg=cfg)
+    with client.websocket_connect("/ws", headers=hdr(s)) as ws:
+        ws.receive_text()
+        ev = converse(ws, "Check ABC123", phone_ok)
+    assert [e["name"] for e in ev if e["type"] == "tool.request"].count("load_code") == 1
+
+
+def test_failed_preload_is_not_retried_against_sportybet(make):
+    cfg = Config(auto_cards=False)
+    client, app, s = make([[call("load_code", code="ABC123")], [{"content": "That code has expired."}]], cfg=cfg)
+    with client.websocket_connect("/ws", headers=hdr(s)) as ws:
+        ws.receive_text()
+        ev = converse(ws, "Check ABC123", lambda n, a: {"ok": False, "error": {"code": "expired_code", "message": "x"}})
+    assert [e["name"] for e in ev if e["type"] == "tool.request"] == ["load_code"]
+    assert "expired" in text_of(ev)
+
+
+def test_no_preload_for_ordinary_words(make):
+    client, app, s = make([[{"content": "Hello."}]], cfg=Config(auto_cards=False))
+    with client.websocket_connect("/ws", headers=hdr(s)) as ws:
+        ws.receive_text()
+        ev = converse(ws, "Hi, trim my SLIP please, Premier League only", phone_ok)
+    assert not [e for e in ev if e["type"] == "tool.request"]
+
+
+def test_auto_cards_when_model_forgets_to_show(make):
+    script = [[call("load_code", code="ABC123")], [call("edit_slip", operations=[{"op": "remove", "filter": {"status": "started"}}])], [call("build_code")], [{"content": "Done, I built a new code."}]]
+    client, app, s = make(script, cfg=Config(preload_codes=False))
+    with client.websocket_connect("/ws", headers=hdr(s)) as ws:
+        ws.receive_text()
+        ev = converse(ws, "remove started games and give a new code", phone_ok)
+    kinds = [e["block"]["type"] for e in ev if e["type"] == "ui.block"]
+    assert kinds == ["compare", "code_card"] and types(ev)[-1] == "message.end"
+
+
+def test_auto_cards_show_slip_after_load_and_add_sentence_if_silent(make):
+    client, app, s = make([[call("load_code", code="ABC123")], [{"content": ""}]], cfg=Config(preload_codes=False))
+    with client.websocket_connect("/ws", headers=hdr(s)) as ws:
+        ws.receive_text()
+        ev = converse(ws, "look at ABC123", phone_ok)
+    assert [e["block"]["type"] for e in ev if e["type"] == "ui.block"] == ["slip_card"]
+    assert "cards show the details" in text_of(ev)
+
+
+def test_no_duplicate_cards_when_model_shows_them(make):
+    client, app, s = make([[call("load_code", code="ABC123")], [call("show_slip")], [{"content": "ok"}]], cfg=Config(preload_codes=False))
+    with client.websocket_connect("/ws", headers=hdr(s)) as ws:
+        ws.receive_text()
+        ev = converse(ws, "look at ABC123", phone_ok)
+    assert [e["block"]["type"] for e in ev if e["type"] == "ui.block"] == ["slip_card"]
+
+
+def test_no_cards_when_nothing_changed(make):
+    client, app, s = make([[{"content": "Hello! Send me a code."}]], cfg=Config(preload_codes=False))
+    with client.websocket_connect("/ws", headers=hdr(s)) as ws:
+        ws.receive_text()
+        ev = converse(ws, "Hi", phone_ok)
+    assert not [e for e in ev if e["type"] == "ui.block"]

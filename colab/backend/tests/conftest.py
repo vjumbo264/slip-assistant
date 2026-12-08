@@ -94,7 +94,7 @@ def fixed_clock(monkeypatch):
 @pytest.fixture
 def make():
     def _make(script, cfg=None, cloud=None, ready=True, release=None, **kw):
-        cfg = cfg or Config()
+        cfg = cfg or Config(preload_codes=False, auto_cards=False)
         setup = SetupState(model="test")
         if ready:
             for i, _ in STEPS:

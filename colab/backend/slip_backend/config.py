@@ -25,3 +25,6 @@ class Config:
     llm_timeout_s: float = field(default_factory=lambda: float(os.getenv("SLIP_LLM_TIMEOUT_S", "180")))
     num_ctx: int = field(default_factory=lambda: _int("SLIP_NUM_CTX", 8192))
     temperature: float = 0.2
+    # Deterministic helpers so small models stay reliable (see docs/DECISIONS.md #7)
+    preload_codes: bool = True
+    auto_cards: bool = True
