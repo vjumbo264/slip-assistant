@@ -16,7 +16,7 @@ class SessionClientTest {
     private lateinit var server: MockWebServer
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     @Before fun up() { server = MockWebServer(); server.start() }
-    @After fun down() { scope.cancel(); server.shutdown() }
+    @After fun down() { scope.cancel(); runCatching { server.shutdown() } }
     private fun base() = server.url("/").toString().replaceFirst("http://", "https://").trimEnd('/')
 
     @Test fun connectsReceivesEventsSendsAuthAndCloses() = runBlocking {
