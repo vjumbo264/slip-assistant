@@ -55,7 +55,7 @@ async def main():
     token = open(a.token_file).read().strip()
     real = None
     try:
-        with urllib.request.urlopen(a.tools_base + "/public/v1/predictions", timeout=20) as r:
+        with urllib.request.urlopen(urllib.request.Request(a.tools_base + "/public/v1/predictions", headers={"user-agent": "slip-assistant-eval/1"}), timeout=20) as r:
             real = json.load(r)["predictions"]
     except Exception as e:
         print("could not read real predictions:", type(e).__name__)

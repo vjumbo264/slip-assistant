@@ -7,7 +7,7 @@ on:
     paths: ["colab/**", "docs/**", "tools/**"]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   unit:
     runs-on: ubuntu-latest
@@ -18,4 +18,7 @@ jobs:
       - run: pip install -r colab/backend/requirements-dev.txt
       - name: Unit tests (mocked Ollama)
         working-directory: colab/backend
-        run: python -m pytest -q -p no:cacheprovider tests
+        run: python -m pytest -q -p no:cacheprovider tests 2>&1 | tee ../../pytest.log; exit ${PIPESTATUS[0]}
+      - name: Publish log
+        if: failure()
+        run: tools/publish_results.sh backend-${{ github.run_id }} pytest.log
