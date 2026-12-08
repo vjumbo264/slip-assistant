@@ -21,4 +21,4 @@ The prompt asks to compare 7 to 8B models (Qwen 2.5 7B, Llama 3.1 8B and newer o
 ## Findings from the CPU runs
 - Argument validity was perfect for the Qwen models (17 / 17): schema-checked, tiny tool arguments work.
 - The common error is not calling a tool at all for a request that mentions a code in a roundabout way ("What is slip Z7Q8W9 about?").
-- Llama 3.2 3B often printed malformed calls and was the slowest; it is not recommended.
+- Llama 3.2 3B gave invalid arguments in 5 of 17 cases and was the slowest; it is not recommended.

@@ -48,9 +48,27 @@ jobs:
         run: |
           APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1)
           for f in dist/*.apk; do $APKSIGNER verify --print-certs "$f" | grep -E "Signer #1 certificate SHA-256" ; done | sort -u
+      - name: Same signing key as the previous release (so it installs over it)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1)
+          fp() { $APKSIGNER verify --print-certs "$1" | grep -m1 "Signer #1 certificate SHA-256" | awk '{print $NF}'; }
+          PREV=$(gh release list --limit 1 --json tagName -q '.[0].tagName' || true)
+          NEW=$(fp dist/*universal.apk)
+          if [ -z "$PREV" ]; then echo "no previous release"; echo "first release; key $NEW" > signing.log
+          else
+            mkdir -p prev && gh release download "$PREV" -p '*universal.apk' -D prev
+            OLD=$(fp prev/*universal.apk)
+            echo "previous $PREV key $OLD" > signing.log; echo "this build key $NEW" >> signing.log
+            if [ "$OLD" = "$NEW" ]; then echo "MATCH: installs over $PREV" >> signing.log; else echo "MISMATCH" >> signing.log; fi
+          fi
+          cat signing.log
+          tools/publish_results.sh signing-${{ github.run_id }} signing.log
+          ! grep -q MISMATCH signing.log
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="v1.0.${{ github.run_number }}"
-          gh release create "$TAG" dist/*.apk --title "Slip Assistant 1.0.${{ github.run_number }}" --notes "Build ${{ github.run_number }} from ${GITHUB_SHA::7}. Install the universal APK, or the arm64-v8a one on most modern phones. Same signing key as earlier builds, so it installs over them." --target "$GITHUB_SHA"
+          gh release create "$TAG" dist/*.apk $(ls docs/REPORT.md 2>/dev/null) --title "Slip Assistant 1.0.${{ github.run_number }}" --notes "Build ${{ github.run_number }} from ${GITHUB_SHA::7}. Install the universal APK, or the arm64-v8a one on most modern phones. Same signing key as earlier builds, so it installs over them." --target "$GITHUB_SHA"
