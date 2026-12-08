@@ -21,7 +21,7 @@ class SessionClientTest {
 
     @Test fun connectsReceivesEventsSendsAuthAndCloses() = runBlocking {
         val received = CompletableDeferred<String>()
-        server.enqueue(MockResponse().withWebSocketUpgrade(object : WebSocketListener() {
+        server.enqueue(MockResponse().withWebSocketUpgrade(object : okhttp3.WebSocketListener() {
             override fun onOpen(webSocket: okhttp3.WebSocket, response: okhttp3.Response) {
                 webSocket.send("""{"v":1,"type":"status","steps":[],"progress":0.5,"ready":false}""")
                 webSocket.send("garbage")
@@ -44,7 +44,7 @@ class SessionClientTest {
     }
 
     @Test fun dropThenDeadTunnelEndsSession() = runBlocking {
-        server.enqueue(MockResponse().withWebSocketUpgrade(object : WebSocketListener() {
+        server.enqueue(MockResponse().withWebSocketUpgrade(object : okhttp3.WebSocketListener() {
             override fun onOpen(webSocket: okhttp3.WebSocket, response: okhttp3.Response) { webSocket.close(1001, "going away") }
         }))
         server.enqueue(MockResponse().setResponseCode(404)); server.enqueue(MockResponse().setResponseCode(404)); server.enqueue(MockResponse().setResponseCode(404))

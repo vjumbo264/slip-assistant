@@ -42,7 +42,6 @@ class SportyClientTest {
         assertEquals("not_started", a["eventStatus"]!!.jsonPrimitive.content); assertTrue(a["available"]!!.jsonPrimitive.boolean)
         assertEquals("ended", sels[1]["eventStatus"]!!.jsonPrimitive.content); assertEquals("total=2.5", sels[1]["specifier"]!!.jsonPrimitive.content)
         assertFalse("suspended pick must be unavailable", sels[2]["available"]!!.jsonPrimitive.boolean)
-        assertEquals(2.0 * 1.7 * 0.0 + 0.0, 0.0, 0.0)
         assertEquals("active", slip["status"]!!.jsonPrimitive.content); assertEquals("ABC123", slip["code"]!!.jsonPrimitive.content)
     }
 
