@@ -1,0 +1,53 @@
+name: android
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", "build.gradle.kts", "settings.gradle.kts", "gradle.properties", "docs/schemas/**", "docs/fixtures/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.9" }
+      - name: Unit tests
+        run: gradle --no-daemon --console=plain :app:testDebugUnitTest 2>&1 | tee test.log; exit ${PIPESTATUS[0]}
+      - name: Decode keystore
+        run: echo "${{ secrets.KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/release.p12"
+      - name: Build signed release APKs
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/release.p12
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: gradle --no-daemon --console=plain :app:assembleRelease 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
+      - name: Publish logs on failure
+        if: failure()
+        run: |
+          mkdir -p out; tail -n 300 test.log > out/test-tail.log 2>/dev/null || true; tail -n 300 build.log > out/build-tail.log 2>/dev/null || true
+          grep -rl "<failure" app/build/test-results 2>/dev/null | head -5 | xargs -r -I{} sh -c 'cp {} out/$(basename {})' || true
+          tools/publish_results.sh android-${{ github.run_id }} out/*
+      - name: Collect APKs
+        run: |
+          mkdir -p dist
+          for f in app/build/outputs/apk/release/*.apk; do cp "$f" "dist/SlipAssistant-1.0.${{ github.run_number }}-$(basename "$f" | sed 's/app-//; s/-release//')"; done
+          ls -la dist
+      - name: Verify signature
+        run: |
+          APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1)
+          for f in dist/*.apk; do $APKSIGNER verify --print-certs "$f" | grep -E "Signer #1 certificate SHA-256" ; done | sort -u
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.${{ github.run_number }}"
+          gh release create "$TAG" dist/*.apk --title "Slip Assistant 1.0.${{ github.run_number }}" --notes "Build ${{ github.run_number }} from ${GITHUB_SHA::7}. Install the universal APK, or the arm64-v8a one on most modern phones. Same signing key as earlier builds, so it installs over them." --target "$GITHUB_SHA"
