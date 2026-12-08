@@ -28,7 +28,7 @@
   {
    "name": "build_code",
    "kind": "device",
-   "description": "Create a new SportyBet booking code from the working slip. Only call after the slip is final.",
+   "description": "Create a new SportyBet booking code from the working slip. Call this whenever the user asks for a new code or rebuild.",
    "parameters": {
     "type": "object",
     "properties": {
@@ -46,7 +46,7 @@
   {
    "name": "edit_slip",
    "kind": "cloud",
-   "description": "Change the working slip. Pass a list of operations in order.",
+   "description": "Edit the working slip (remove, keep, trim, split). Always call this when removing, trimming, or changing picks.",
    "parameters": {
     "type": "object",
     "properties": {
@@ -95,7 +95,7 @@
   {
    "name": "analyze_slip",
    "kind": "cloud",
-   "description": "Get our probabilities for the working slip: each pick's chance, total odds and the chance that all rated picks win.",
+   "description": "Get our Premier League ratings, pick probabilities, total odds, and combined win chance for the working slip.",
    "parameters": {
     "type": "object",
     "properties": {},

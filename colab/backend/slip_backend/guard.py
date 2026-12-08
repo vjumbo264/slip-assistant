@@ -5,11 +5,14 @@ from typing import Iterable
 # Forbidden certainty language (build prompt section 2). Kept only here and in tests.
 FORBIDDEN = [
     r"sure[\s-]*bets?", r"bankers?", r"guarantee[ds]?", r"guaranteeing", r"locks?", r"can'?t lose", r"cannot lose",
+    r"can'?t fail", r"cannot fail", r"fixed match(?:es)?", r"fixed game(?:s)?", r"100%\s*win",
     r"risk[\s-]*free", r"sure[\s-]*fire", r"surefire", r"certain win", r"sure win", r"easy money", r"no[\s-]*brainer",
 ]
-FORBIDDEN_RE = re.compile(r"(?<![A-Za-z])(?:" + "|".join(FORBIDDEN) + r")(?![A-Za-z])", re.I)
+FORBIDDEN_RE = re.compile(r"(?<![A-Za-z0-9])(?:" + "|".join(FORBIDDEN) + r")(?![A-Za-z])", re.I)
+
 SAFE_SENTENCE = "No pick is certain, and any slip can lose."
 UNBACKED_SENTENCE = "I can't confirm that figure, so I won't state it."
+
 PERCENT_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:%|percent\b)", re.I)
 NUM_RE = re.compile(r"\d+(?:\.\d+)?")
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+|\n+")
@@ -25,7 +28,6 @@ def numbers_in(text: str) -> set[float]:
 
 class NumberLedger:
     """Every number the user or a tool has produced. Percentages the model states must match one of them."""
-
     def __init__(self) -> None:
         self.values: set[float] = set()
 
@@ -63,7 +65,6 @@ def sanitize_text(text: str, ledger: NumberLedger | None = None) -> str:
 
 class StreamGuard:
     """Buffers streamed text until a sentence ends, then releases it sanitized."""
-
     def __init__(self, ledger: NumberLedger | None = None, max_buffer: int = 220) -> None:
         self.ledger, self.buf, self.max_buffer = ledger, "", max_buffer
         self.changed = False

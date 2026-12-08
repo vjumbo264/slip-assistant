@@ -2,7 +2,19 @@ from slip_backend.guard import NumberLedger, StreamGuard, contains_forbidden, sa
 
 
 def test_forbidden_detected():
-    for t in ["This is a sure bet.", "A banker pick", "guaranteed win", "It's a lock", "you can't lose", "risk-free slip", "Sure-bet!"]:
+    for t in [
+        "This is a sure bet.",
+        "A banker pick",
+        "guaranteed win",
+        "It's a lock",
+        "you can't lose",
+        "cannot fail",
+        "can't fail",
+        "fixed match today",
+        "100% win",
+        "risk-free slip",
+        "Sure-bet!",
+    ]:
         assert contains_forbidden(t), t
     for t in ["The locked predictions", "Blockbuster game", "No pick is certain", "bankruptcy"]:
         assert not contains_forbidden(t), t
@@ -14,7 +26,8 @@ def test_sanitize_replaces_sentence():
 
 
 def test_unbacked_percentages_replaced():
-    ledger = NumberLedger(); ledger.add_text('{"chance":"23%"} total 3.4')
+    ledger = NumberLedger()
+    ledger.add_text('{"chance":"23%"} total 3.4')
     assert "23%" in sanitize_text("Your chance is 23%.", ledger)
     assert "23.4%" in sanitize_text("Your chance is 23.4%.", ledger)  # within rounding
     assert UNBACKED_SENTENCE in sanitize_text("Your chance is 80%.", ledger)
