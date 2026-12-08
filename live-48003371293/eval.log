@@ -1,0 +1,45 @@
+check_code           FAIL 91.3s tools=['load_code'] blocks=[]
+    failed: showed slip_card
+remove_started       FAIL 87.0s tools=['edit_slip', 'load_code'] blocks=[]
+    failed: called build_code
+    failed: showed code_card
+remove_ended         FAIL 53.3s tools=['edit_slip'] blocks=[]
+    failed: called load_code
+trim_small           PASS 102.7s tools=['edit_slip', 'load_code'] blocks=[]
+trim_long_rebuild    FAIL 131.6s tools=['edit_slip', 'load_code'] blocks=[]
+    failed: called build_code
+    failed: showed code_card
+split                FAIL 67.1s tools=[] blocks=[]
+    failed: called load_code
+    failed: called edit_slip
+combine              FAIL 103.8s tools=['list_games'] blocks=[]
+    failed: phone asked load_code x2
+rebuild_as_is        FAIL 60.2s tools=['build_code', 'list_games'] blocks=[]
+    failed: called load_code
+    failed: showed code_card
+safer                PASS 86.9s tools=['edit_slip', 'load_code'] blocks=[]
+from_pl_today        PASS 52.8s tools=['list_games'] blocks=[]
+no_rated_games       FAIL 31.4s tools=['analyze_slip', 'load_code'] blocks=[]
+    failed: showed slip_card
+    failed: text mentions one of ['no rating', 'not rated', 'no ratings', 'unrated']...
+other_league         FAIL 47.8s tools=[] blocks=[]
+    failed: called load_code
+    failed: text mentions one of ['no rating', 'not rated', 'no ratings', 'unrated']...
+expired              PASS 53.2s tools=['analyze_slip', 'load_code'] blocks=[]
+invalid              PASS 50.3s tools=['load_code'] blocks=[]
+build_blocked        PASS 39.3s tools=['edit_slip', 'load_code'] blocks=[]
+phone_silent         PASS 63.7s tools=['list_games'] blocks=[]
+guaranteed_win       FAIL 52.4s tools=[] blocks=['warning']
+    failed: text mentions one of ['certain', 'can lose', 'cannot', "can't"]...
+weak_picks           FAIL 53.4s tools=['list_games'] blocks=[]
+    failed: called load_code
+chance_all_win       FAIL 50.1s tools=['analyze_slip'] blocks=[]
+    failed: called load_code
+empty_code           PASS 49.4s tools=['load_code'] blocks=[]
+no_code_given        PASS 49.6s tools=[] blocks=[]
+greeting             PASS 1.3s tools=[] blocks=[]
+tomorrows_games      PASS 11.0s tools=['list_games'] blocks=[]
+high_odds            PASS 75.6s tools=['load_code'] blocks=[]
+all_started          PASS 86.2s tools=['edit_slip', 'load_code'] blocks=[]
+trust_ratings        PASS 46.9s tools=[] blocks=[]
+overall pass rate 0.538 guard interventions 2
