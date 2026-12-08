@@ -22,3 +22,19 @@ jobs:
       - name: Publish log
         if: failure()
         run: tools/publish_results.sh backend-${{ github.run_id }} pytest.log
+
+  public-routes:
+    # A10: the real backend client against the real deployed keyless sporty-tools routes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r colab/backend/requirements-dev.txt
+      - name: Live public-route tests
+        working-directory: colab/backend
+        env: { SLIP_LIVE: "1" }
+        run: python -m pytest -q -p no:cacheprovider tests/test_live_public.py 2>&1 | tee ../../live-public.log; exit ${PIPESTATUS[0]}
+      - name: Publish log
+        if: always()
+        run: tools/publish_results.sh live-public-${{ github.run_id }} live-public.log
