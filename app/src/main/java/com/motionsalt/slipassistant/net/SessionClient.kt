@@ -71,6 +71,7 @@ class SessionClient(
                 if (ev is Event.Pong) gotPong.complete(Unit)
                 _events.tryEmit(ev)
             }
+            override fun onClosing(webSocket: WebSocket, code: Int, reason: String) { webSocket.close(code, reason); closed.complete(Unit) }
             override fun onClosed(webSocket: WebSocket, code: Int, reason: String) { closed.complete(Unit) }
             override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) { closed.complete(Unit) }
         })

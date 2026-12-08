@@ -31,7 +31,7 @@ class BlocksRenderTest {
         rule.onNodeWithTag("block_slip_card").assertExists()
         rule.onNodeWithText("Total odds: 6.29").assertExists()
         rule.onNodeWithText("Chance all rated picks win: 23%").assertExists()
-        rule.onNodeWithText("Ended").assertExists(); rule.onNodeWithText("Not started").assertExists()
+        rule.onAllNodesWithText("Ended").assertCountEquals(1); rule.onAllNodesWithText("Not started").assertCountEquals(2)
         rule.onNodeWithText("Our chance: not rated").assertExists(); rule.onNodeWithText("Our chance: 42%").assertExists()
         rule.onNodeWithText("2 rated, 1 not rated").assertExists()
         rule.onAllNodesWithText("07/12 15:00 WAT", substring = true).assertCountEquals(0)
@@ -63,10 +63,8 @@ class BlocksRenderTest {
         rule.onNodeWithText("Removed").assertExists(); rule.onNodeWithText("Kept").assertExists(); rule.onNodeWithText("- Arsenal v Chelsea: Arsenal win (1.85)").assertExists()
     }
 
-    @Test fun warning_steps_render() {
-        show(fx("warning")); rule.onNodeWithTag("block_warning").assertExists()
-        show(fx("steps")); rule.onNodeWithText("2. Removed 1 game that already ended").assertExists()
-    }
+    @Test fun warning_renders() { show(fx("warning")); rule.onNodeWithTag("block_warning").assertExists(); rule.onNodeWithText("Higher odds mean a lower chance that every pick wins.").assertExists() }
+    @Test fun steps_render() { show(fx("steps")); rule.onNodeWithText("2. Removed 1 game that already ended").assertExists() }
 
     @Test fun confirm_buttonsSendChoices() {
         show(fx("confirm")); rule.onNodeWithText("Build it").performClick(); rule.onNodeWithText("Not now").performClick()
@@ -75,9 +73,11 @@ class BlocksRenderTest {
 
     @Test fun unknownBlock_showsSafeText() { show(fx("unknown_future")); rule.onNodeWithTag("block_unknown").assertExists() }
 
-    @Test fun malformedBlock_showsFallbackNotCrash() {
+    @Test fun malformedBlock_showsFallbackText() {
         show(parseBlock(buildJsonObject { put("type", "slip_card"); put("text", "Plain fallback text") }))
         rule.onNodeWithText("Plain fallback text").assertExists()
+    }
+    @Test fun malformedBlock_withoutText_showsGenericNote() {
         show(parseBlock(buildJsonObject { put("type", "code_card") }))
         rule.onNodeWithTag("block_unknown").assertExists()
     }

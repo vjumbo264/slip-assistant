@@ -31,11 +31,14 @@ class SessionClientTest {
         }))
         val client = SessionClient(scope = scope, http = okhttp3.OkHttpClient())
         // MockWebServer is plain http: connect through http base so the upgrade works
+        val seen = java.util.concurrent.CopyOnWriteArrayList<Event>()
+        val collector = scope.launch(start = CoroutineStart.UNDISPATCHED) { client.events.collect { seen.add(it) } }
         client.connect(server.url("/").toString().trimEnd('/'), "tok")
-        val status = withTimeout(5000) { client.events.first { it is Event.Status } } as Event.Status
-        assertEquals(0.5, status.progress, 0.0)
-        val delta = withTimeout(5000) { client.events.first { it is Event.Delta } } as Event.Delta
-        assertEquals("hi", delta.text)
+        withTimeout(5000) { while (seen.none { it is Event.Delta }) delay(20) }
+        assertEquals(0.5, (seen.first { it is Event.Status } as Event.Status).progress, 0.0)
+        assertEquals("hi", (seen.first { it is Event.Delta } as Event.Delta).text)
+        assertEquals(2, seen.size) // the garbage frame was ignored
+        collector.cancel()
         assertEquals(ConnState.Connected, client.state.value)
         assertTrue(client.send("""{"v":1,"type":"ping"}"""))
         assertEquals("""{"v":1,"type":"ping"}""", withTimeout(5000) { received.await() })
