@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.motionsalt.slipassistant.SessionClientTest" tests="3" skipped="0" failures="2" errors="0" timestamp="2026-12-08T06:26:30" hostname="runnervm5g69j" time="20.048">
+  <properties/>
+  <testcase name="connectsReceivesEventsSendsAuthAndCloses" classname="com.motionsalt.slipassistant.SessionClientTest" time="5.039">
+    <failure message="kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 5000 ms" type="kotlinx.coroutines.TimeoutCancellationException">kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 5000 ms
+	at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:42)
+	at kotlinx.coroutines.flow.SharedFlowImpl.collect$suspendImpl(SharedFlow.kt:389)
+	at kotlinx.coroutines.flow.FlowKt__ReduceKt.first(Reduce.kt:179)
+	at com.motionsalt.slipassistant.SessionClientTest$connectsReceivesEventsSendsAuthAndCloses$1$delta$1.invokeSuspend(SessionClientTest.kt:37)
+	at com.motionsalt.slipassistant.SessionClientTest$connectsReceivesEventsSendsAuthAndCloses$1.invokeSuspend(SessionClientTest.kt:37)
+Caused by: kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 5000 ms
+	at app//kotlinx.coroutines.TimeoutKt.TimeoutCancellationException(Timeout.kt:188)
+	at app//kotlinx.coroutines.TimeoutCoroutine.run(Timeout.kt:156)
+	at app//kotlinx.coroutines.EventLoopImplBase$DelayedRunnableTask.run(EventLoop.common.kt:498)
+	at app//kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:277)
+	at app//kotlinx.coroutines.DefaultExecutor.run(DefaultExecutor.kt:105)
+	at java.base@17.0.21.1/java.lang.Thread.run(Thread.java:840)
+</failure>
+  </testcase>
+  <testcase name="dropThenDeadTunnelEndsSession" classname="com.motionsalt.slipassistant.SessionClientTest" time="15.006">
+    <failure message="kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 15000 ms" type="kotlinx.coroutines.TimeoutCancellationException">kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 15000 ms
+	at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:42)
+	at com.motionsalt.slipassistant.SessionClientTest$dropThenDeadTunnelEndsSession$1$ended$1.invokeSuspend(SessionClientTest.kt:53)
+	at com.motionsalt.slipassistant.SessionClientTest$dropThenDeadTunnelEndsSession$1.invokeSuspend(SessionClientTest.kt:53)
+Caused by: kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 15000 ms
+	at app//kotlinx.coroutines.TimeoutKt.TimeoutCancellationException(Timeout.kt:188)
+	at app//kotlinx.coroutines.TimeoutCoroutine.run(Timeout.kt:156)
+	at app//kotlinx.coroutines.EventLoopImplBase$DelayedRunnableTask.run(EventLoop.common.kt:498)
+	at app//kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:277)
+	at app//kotlinx.coroutines.DefaultExecutor.run(DefaultExecutor.kt:105)
+	at java.base@17.0.21.1/java.lang.Thread.run(Thread.java:840)
+</failure>
+  </testcase>
+  <testcase name="sendWhenNotConnectedReturnsFalse" classname="com.motionsalt.slipassistant.SessionClientTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
